@@ -16,7 +16,7 @@ class NewsRemoteDataSourceImpl implements NewsRemoteDataSource {
   final Dio dio;
 
   @override
-  Future<List<NewsArticleEntity>> getNews(search) async {
+  Future<List<NewsArticleEntity>> getNews(String search) async {
     // final List<String> names = List.from([]);
     // names.add("John");
     // names.add("John");
@@ -29,39 +29,24 @@ class NewsRemoteDataSourceImpl implements NewsRemoteDataSource {
         'q' : search.isEmpty ? 'news' : search,
         },
     );
-    print(response.data);
+    // print(response.data);
     return NewsArticleEntity.fromJsonList(response.data["articles"]);
   }
-}
 
-class StringBox {
-  final String value;
+  @override
+  Future<NewsResponseEntity> getNewsPaging({
+    required int pageSize,
+    required int page,
+  }) async {
+    final response = await dio.get(
+      _ApiPath.news,
+      queryParameters: {
+        "apiKey": _ApiPath.apiKey,
+        "pageSize": pageSize,
+        "page": page,
+      },
+    );
 
-  StringBox(this.value);
-}
-
-class IntBox {
-  final int number;
-
-  IntBox(this.number);
-}
-
-class Box<T, S> {
-  final T value;
-  final S description;
-
-  Box(this.value, this.description);
-}
-
-void test() {
-  IntBox intBox = IntBox(2323);
-  intBox = IntBox(1212);
-
-  final StringBox stringBox = StringBox("asdasd");
-
-  final Box<String, int> box1 = Box("text", 2343);
-  final Box<int, bool> box2 = Box(234, false);
-
-  final Box box3 = Box("asdasd", 432);
-  final Box box4 = Box(3434, 34);
+    return NewsResponseEntity.fromJson(response.data);
+  }
 }

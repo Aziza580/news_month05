@@ -5,6 +5,9 @@ import 'app_router.gr.dart';
 class AppRouter extends RootStackRouter {
   @override
   List<AutoRoute> get routes => [
-    AutoRoute(page: NewsRoute.page, initial: true),
+    AutoRoute(page: SplashRoute.page, initial: true),
+    AutoRoute(page: AuthRoute.page),
+    AutoRoute(page: MainRoute.page),
+    AutoRoute(page: NewsDetailRoute.page),
   ];
 }

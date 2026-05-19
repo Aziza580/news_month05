@@ -39,7 +39,8 @@ class NewsArticleEntity {
         .toList();
   }
 
-  NewsArticleModel fromEntityToModel() {
+  @override
+  NewsArticleModel transform() {
     return NewsArticleModel(
       author: author ?? 'Unknown author',
       title: title ?? 'No title',
@@ -48,6 +49,21 @@ class NewsArticleEntity {
       urlToImage: urlToImage ?? '',
       publishedAt: publishedAt ?? '',
       content: content ?? '',
+    );
+  }
+}
+
+class NewsResponseEntity {
+  const NewsResponseEntity({this.totalResults, this.articles});
+
+  final int? totalResults;
+  final List<NewsArticleEntity>? articles;
+
+  factory NewsResponseEntity.fromJson(Map<String, dynamic> json) {
+    final articlesJson = json['articles'];
+    return NewsResponseEntity(
+      totalResults: json['totalResults'] as int?,
+      articles: NewsArticleEntity.fromJsonList(articlesJson),
     );
   }
 }

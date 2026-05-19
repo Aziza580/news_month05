@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:lesson01_month05_news/features/news/domain/models/news_article_model.dart';
+import 'package:auto_route/annotations.dart';
 
+@RoutePage()
 class NewsDetailPage extends StatefulWidget {
   const NewsDetailPage({super.key, required this.article});
 
