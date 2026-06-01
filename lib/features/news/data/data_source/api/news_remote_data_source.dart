@@ -7,5 +7,6 @@ abstract class NewsRemoteDataSource {
   Future<NewsResponseEntity> getNewsPaging({
     required int pageSize,
     required int page,
+    required String search,
   });
 }

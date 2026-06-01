@@ -20,10 +20,12 @@ class NewsRepositoryImpl implements NewsRepository {
   Future<NewsResponseEntity> getNewsPaging({
     required int pageSize,
     required int page,
+    required String search,
   }) async {
     return await newsRemoteDataSource.getNewsPaging(
       pageSize: pageSize,
       page: page,
+      search: search,
     );
   }
 }

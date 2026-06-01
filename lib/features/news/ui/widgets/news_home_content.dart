@@ -1,4 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:lesson01_month05_news/core/di/service_locator.dart';
+import 'package:lesson01_month05_news/features/news/domain/blocFavourite/favourite_bloc.dart';
 import 'package:lesson01_month05_news/features/news/domain/models/news_article_model.dart';
 
 class NewsHomeContent extends StatelessWidget {
@@ -221,59 +224,88 @@ class _NewsCoverCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return SizedBox(
-      width: size.width,
-      child: InkWell(
-        borderRadius: BorderRadius.circular(3),
-        onTap: onTap,
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Hero(
-              tag: article,
-              child: Container(
-                width: size.width,
-                height: size.height,
-                clipBehavior: Clip.antiAlias,
-                decoration: BoxDecoration(
-                  color: const Color(0xFFE6E8EF),
-                  borderRadius: BorderRadius.circular(3),
-                  boxShadow: const [
-                    BoxShadow(
-                      color: Color(0x26000000),
-                      blurRadius: 8,
-                      offset: Offset(0, 3),
-                    ),
-                  ],
+    return BlocProvider(
+      create: (context) => getIt<FavouriteBloc>(),
+      child: SizedBox(
+        width: size.width,
+        child: InkWell(
+          borderRadius: BorderRadius.circular(3),
+          onTap: onTap,
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Hero(
+                tag: article,
+                child: BlocBuilder<FavouriteBloc, FavouriteState>(
+                  buildWhen: (previous, current) {
+                    return previous.isFavorite != current.isFavorite;
+                  },
+                  builder: (context, state) {
+                    return Stack(
+                      children: [
+                        Container(
+                          width: size.width,
+                          height: size.height,
+                          clipBehavior: Clip.antiAlias,
+                          decoration: BoxDecoration(
+                            color: const Color(0xFFE6E8EF),
+                            borderRadius: BorderRadius.circular(3),
+                            boxShadow: const [
+                              BoxShadow(
+                                color: Color(0x26000000),
+                                blurRadius: 8,
+                                offset: Offset(0, 3),
+                              ),
+                            ],
+                          ),
+                          child: _ArticleImage(article: article),
+                        ),
+
+                        Positioned(
+                          top: 16,
+                          right: 16,
+                          child: IconButton(
+                            onPressed: () {
+                              context.read<FavouriteBloc>().add(
+                                ToggleFavoriteEvent(!state.isFavorite),
+                              );
+                            },
+                            icon: state.isFavorite
+                                ? const Icon(Icons.favorite, color: Colors.red, size: 18)
+                                : const Icon(Icons.favorite_border, color: Colors.red, size: 18),
+                          ),
+                        ),
+                      ],
+                    );
+                  },
                 ),
-                child: _ArticleImage(article: article),
               ),
-            ),
-            if (showText) ...[
-              const SizedBox(height: 11),
-              Text(
-                article.title,
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-                style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                  color: Colors.black,
-                  fontSize: 11,
-                  height: 1.15,
+              if (showText) ...[
+                const SizedBox(height: 11),
+                Text(
+                  article.title,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                    color: Colors.black,
+                    fontSize: 11,
+                    height: 1.15,
+                  ),
                 ),
-              ),
-              const SizedBox(height: 3),
-              Text(
-                article.author,
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-                style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                  color: const Color(0xFF686868),
-                  fontSize: 10,
-                  height: 1.15,
+                const SizedBox(height: 3),
+                Text(
+                  article.author,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                    color: const Color(0xFF686868),
+                    fontSize: 10,
+                    height: 1.15,
+                  ),
                 ),
-              ),
+              ],
             ],
-          ],
+          ),
         ),
       ),
     );

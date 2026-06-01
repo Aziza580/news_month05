@@ -38,6 +38,10 @@ import 'package:lesson01_month05_news/features/news/domain/repo/news_repository.
     as _i631;
 import 'package:lesson01_month05_news/features/news/domain/usacases/ge_news_use_cases.dart'
     as _i121;
+import 'package:lesson01_month05_news/features/news/domain/usacases/paging_news_use_cases.dart'
+    as _i295;
+import 'package:lesson01_month05_news/features/news/ui/adapter/news_paging_adapter.dart'
+    as _i943;
 import 'package:talker_flutter/talker_flutter.dart' as _i207;
 
 extension GetItInjectableX on _i174.GetIt {
@@ -79,8 +83,16 @@ extension GetItInjectableX on _i174.GetIt {
     gh.factory<_i121.GeNewsUseCases>(
       () => _i121.GeNewsUseCases(repository: gh<_i631.NewsRepository>()),
     );
+    gh.factory<_i295.PagingNewsUseCases>(
+      () => _i295.PagingNewsUseCases(repository: gh<_i631.NewsRepository>()),
+    );
     gh.factory<_i524.AuthCubit>(
       () => _i524.AuthCubit(authRepository: gh<_i1011.AuthRepository>()),
+    );
+    gh.factory<_i943.NewsPagingAdapter>(
+      () => _i943.NewsPagingAdapter(
+        pagingNewsUseCases: gh<_i295.PagingNewsUseCases>(),
+      ),
     );
     return this;
   }

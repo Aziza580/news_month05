@@ -37,11 +37,13 @@ class NewsRemoteDataSourceImpl implements NewsRemoteDataSource {
   Future<NewsResponseEntity> getNewsPaging({
     required int pageSize,
     required int page,
+    required String search,
   }) async {
     final response = await dio.get(
       _ApiPath.news,
       queryParameters: {
         "apiKey": _ApiPath.apiKey,
+        'q' : search.isEmpty ? 'news' : search,
         "pageSize": pageSize,
         "page": page,
       },

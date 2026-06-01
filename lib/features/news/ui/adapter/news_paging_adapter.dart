@@ -30,6 +30,7 @@ class NewsPagingAdapter extends DataSource<int, NewsArticleModel> {
       final NewsResponseEntity newsPage = await pagingNewsUseCases(
         page: page,
         pageSize: pageSize,
+        search: 'news',
       );
 
       // копим количество загруженных элементов

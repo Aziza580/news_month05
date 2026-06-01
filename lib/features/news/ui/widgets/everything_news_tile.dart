@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:lesson01_month05_news/features/news/domain/blocFavourite/favourite_bloc.dart';
 import 'package:lesson01_month05_news/features/news/domain/models/news_article_model.dart';
 
 class EverythingNewsTile extends StatelessWidget {
@@ -37,7 +39,7 @@ class EverythingNewsTile extends StatelessWidget {
                     borderRadius: BorderRadius.circular(10),
                   ),
                   child: _ArticleImage(article: article),
-                ),
+                ), //
               ),
               const SizedBox(width: 12),
               Expanded(

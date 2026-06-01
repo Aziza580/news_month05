@@ -47,6 +47,7 @@ class _MenuItem extends StatelessWidget {
     return GestureDetector(
       onTap: title == 'LOGOUT'
           ? () async {
+            final router = context.router;
             final confirmed = await showDialog<bool>(
               context: context,
               builder: (BuildContext context) {
@@ -79,8 +80,12 @@ class _MenuItem extends StatelessWidget {
               SecureStorageKeys.refreshToken,
             );
             //это очищает данные авторизации
-            context.router.replaceAll([const AuthRoute()]);
+            router.replaceAll([const AuthRoute()]);
           }
+          : title == 'ACCOUNT'
+              ? () {
+                  context.router.push(const AccountRoute());
+                }
           : null,
 
       child: Column(

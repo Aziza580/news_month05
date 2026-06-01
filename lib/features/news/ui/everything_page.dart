@@ -1,11 +1,7 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:lesson01_month05_news/core/di/service_locator.dart';
 import 'package:lesson01_month05_news/core/router/app_router.gr.dart';
-import 'package:lesson01_month05_news/features/news/domain/bloc/news_bloc.dart';
-import 'package:lesson01_month05_news/features/news/domain/bloc/news_event.dart';
-import 'package:lesson01_month05_news/features/news/domain/bloc/news_state.dart';
 import 'package:lesson01_month05_news/features/news/domain/models/news_article_model.dart';
 import 'package:lesson01_month05_news/features/news/ui/adapter/news_paging_adapter.dart';
 import 'package:lesson01_month05_news/features/news/ui/widgets/everything_news_tile.dart';
